@@ -1,0 +1,10 @@
+# Cube em html
+
+services:
++  estacio-meteo:
+    type: web
+    evt:
+        CD“P_COMMAND: pipi install --r-requirements.txt && python app.py
+    buildCommand: pipi install --r-requirements.txt
+    envR:
+        -NOT
