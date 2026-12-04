@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estação Meteorológica - micro:bit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>🌤️ Estação Meteorológica</h1>
+    <div id="status-serial">Conectando ao micro:bit...</div>
+</header>
+
+<main>
+    <section class="painel-dados">
+        <div class="card">
+            <h2>Temperatura</h2>
+            <div class="valor" id="temp">-- °C</div>
+        </div>
+        <div class="card">
+            <h2>Umidade</h2>
+            <div class="valor" id="umid">-- %</div>
+        </div>
+        <div class="card">
+            <h2>Pressão Atmosférica</h2>
+            <div class="valor" id="press">-- hPa</div>
+        </div>
+        <div class="card">
+            <h2>Luminosidade</h2>
+            <div class="valor" id="luz">--</div>
+        </div>
+        <div class="card">
+            <h2>Atualizado em</h2>
+            <div class="valor" id="hora">--</div>
+        </div>
+    </section>
+
+    <section class="grafico">
+        <h2>Gráfico de Temperatura</h2>
+        <canvas id="graficoTemp" width="700" height="300"></canvas>
+    </section>
+
+    <section class="chat">
+        <h2>💬 Chat / Pesquisa</h2>
+        <div id="chat-mensagens"></div>
+        <div class="chat-input">
+            <input type="text" id="chat-usuario" placeholder="Seu nome">
+            <input type="text" id="chat-texto" placeholder="Pergunte sobre o clima...">
+            <button onclick="enviarChat()">Enviar</button>
+        </div>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
